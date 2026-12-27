@@ -1,0 +1,6 @@
+# The community of 2017 (package community_world, configs/world_2017.yaml: members, storage, data, no capacity events) with this
+# study's method settings. The coordinated worlds add the events (configs/timeline.yaml worlds, cap rule P_ref (1 - rho_e)).
+world: 2017
+extends: ../traj_shared_realdesc.yaml   # method sections only: every section that defines the world comes from the package
+paths: {runs: ../../runs}
+world_freeze: configs/world_freeze.json   # checked whenever a world is built (src/ctraj/freeze.py)

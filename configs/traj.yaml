@@ -1,0 +1,144 @@
+# Base settings. Paths are resolved relative to this file.
+paths:
+  member_assets: ../data    # data only: weather, home traces, home device parameters
+  runs: ../runs
+
+community:
+  n_residential: 25
+  dt_hours: 0.25
+  feed_in_tariff: 0.08
+  # Raw weather runs ~2.25 h behind the tariff clock (solar noon near 14:35): roll temperature and
+  # irradiance together. Climate scenario "hot summer, mild winter": seasonal swing x2.5, +6 degC.
+  weather: {clock_shift_slots: -9, season_stretch: 2.5, outdoor_shift_c: 6.0}
+  tou: {off_peak: 0.15, mid_peak: 0.30, peak: 0.50}
+  import_cap_kw: 300.0
+  event: {depth_kw: [110.0, 135.0], duration_hours: [4.0, 8.0], start_hours: [12.0, 22.0], notice_hours: 4.0, calendar_seed: 0,   # congestion falls in the afternoon / evening
+          cap_table: event_caps_summer.yaml}   # calibrated caps of days 152-243, replacing the depth_kw draw there (scripts/calibrate.py caps)
+
+# Physical plants (world/plants.py). Controllers are all forward-looking optimisers.
+members:
+  horizon_slots: 32                # planning horizon of the home and office MPCs
+  residential:
+    terminal_value: 0.25           # $/kWh value of energy left in the home battery (above off-peak / efficiency, so batteries refill at night)
+    der_mix: {pv_battery: 6, pv_only: 7, battery_only: 2, none: 10}   # rooftop PV / home battery ownership
+    der_seed: 0
+    heat_pump_design: {indoor_c: 21.0, outdoor_c: 3.0, margin: 1.2, min_heat_carnot_fraction: 0.15}   # fit cooling-rated pumps for heating
+    battery_loss: 0.03             # converter loss at full power (resistive, grows with power squared)
+  ev_station:
+    ports: 8
+    p_max_kw: 22.0
+    arrival_prob: 0.15             # per free port per slot, inside the arrival window
+    arrival_hours: [7.0, 22.0]     # workplace by day, residents in the evening
+    energy_kwh: [40.0, 60.0]
+    dwell_slots: [24, 32]
+    charger_loss: 0.05             # charger loss at full power (resistive, grows with power squared)
+    publish_envelope: true         # descriptor includes the earliest / latest cumulative charging curves of the plugged-in cars
+    publish_plan: true             # ... and their total cumulative charging plan with no surcharge
+  office:                          # one-node zone incl. building mass; internal gains when open (08-18)
+    capacity_kwh_per_k: 50.0
+    conductance_kw_per_k: 2.3
+    solar_aperture_m2: 36.0
+    hvac_kw: 45.0
+    efficiency: 0.10
+    max_cop: 3.5
+    internal_gain_kw: 40.0
+    unoccupied_gain_kw: 5.0
+  industrial:                      # two-shift plant, workdays only
+    daily_kwh: 180.0               # shiftable production energy per workday
+    p_max_kw: 40.0
+    shift_hours: [6.0, 22.0]       # production window; the quota is due when it closes
+    aux_kw: 8.0                    # shift auxiliaries (air, lighting, ventilation), not shiftable
+    standby_kw: 4.0                # nights and weekends
+    workdays_only: true
+  data_center:
+    it_kw: 66.0
+    pue_base: 1.15
+    cooling_k: 0.02
+    t_ref: 10.0
+    pue_max: 1.6
+    workload_amp: 0.30
+    trough_h: 4.0
+
+# Private member preferences (world/preferences.py), drawn per member, never visible to methods.
+preferences:
+  forward_share: 1.0               # share of responsive members that see announced surcharges
+  # EV and industrial: $/kWh of price gap needed to move the device across its full range away from its preferred plan
+  inconvenience: {median: 1.0, sigma: 0.5, low: 0.3, high: 3.0}
+  residential_comfort: {median: 1.0, sigma: 0.8, low: 0.1, high: 3.0, idle_weight: 0.05}   # $/(degC^2 h) from the target
+  office_comfort: {weight: 10.0, idle_weight: 0.05}   # $/(degC^2 h) from 24 degC: productivity loss when open
+
+# Member control policies (private). Per class: a policy name, or shares {mpc: a, rule: b}
+# assigned by a seeded shuffle. mpc = forward-looking optimiser (controllers.py), rule = programmed
+# settings reacting to the current price only (rules.py).
+# World(..., policy="rule") overrides every class (pure-policy scenarios).
+policies:
+  seed: 0
+  residential: mpc
+  ev: mpc
+  commercial: mpc
+  industrial: mpc
+# Rule settings (rules.py), drawn per member like the preferences.
+rules:
+  threshold: {median: 0.6, sigma: 0.3, low: 0.35, high: 1.2}   # $/kWh posted price for tier 1 (peak tariff is 0.50)
+  tier_gap: 0.3                    # tier 2 at threshold + tier_gap
+  home_band_c: 0.5                 # thermostat deadband half-width, occupied or about to be
+  home_idle_band_c: 3.0            # ... nobody home
+  home_precondition_hours: 1.0
+  home_setback_c: 1.0              # per price tier
+  battery_cheap_price: 0.2         # grid-charge below this posted price, self-supply above
+  pv_home_grid_soc: 0.5            # PV homes grid-charge only to half, leaving room for the sun
+  office_band_c: 1.0               # 23-25 degC while open
+  office_idle_band_c: 6.0
+  office_precondition_hours: 2.0
+  office_setback_c: 1.0
+# Community storage, owned and dispatched by the coordinator. Sized like a typical community
+# battery (~25% of the evening peak, ~3 h): it cannot cover most events alone (calibration in
+#).
+storage:
+  capacity_kwh: 200.0
+  power_kw: 60.0
+  efficiency: 0.95
+  self_discharge_per_hour: 0.005
+  initial_soc: 0.20
+
+# ----- method -----
+interface:
+  window_slots: 24                 # H: slots that may carry a surcharge
+  tail_slots: 8                    # L - H: zero-surcharge tail that catches rebound
+  surcharge_cap: 1.0               # u_bar, $/kWh
+  giveup_cliffs: 2
+  head: pools                      # response head for training: pools | logit | free (ablation, no structure) | pools_ev_anchored (EV corridor pool)
+  pools: 4
+  ev_charger_loss: 0.05            # pools_ev_anchored: nameplate charger loss at full power (metered energy <= (1 + loss) x car energy)
+
+floor:
+  tol_kw: 0.05
+  bisection_iters: 30
+  max_sweeps: 200
+  # jacobi = the original monotone iteration; newton = split tolerance (bisect to target_fraction * tol,
+  # stop at tol) + certified Newton jumps between sweeps (method/floor.py, never passes the least vector
+  # under gross substitutes + aggregate law of demand). Ignored by jacobi.
+  algorithm: jacobi
+  target_fraction: 0.8
+  newton_margin: 0.2
+
+planner:
+  wear_cost_per_kwh: 0.01
+  violation_cost_per_kwh: 2.00
+  margin_kw: 0.0
+  charge_margin_kw: 15.0           # storage charges only up to this far below the cap (about one std of the corrected one-step forecast error)
+  violation_discount: 0.97         # per slot: serve near violations first instead of holding energy for the tariff peak
+  # Community-meter correction of the forecast (method/feedback.py), fitted on seeds 1-3, days % 5 == 2: the
+  # residual has zero mean and lag-1 correlation 0.55, so the offset lasts about an hour. gain 0 = off.
+  feedback: {gain: 1.0, decay: 0.5}
+  refine_rounds: 1
+  terminal_value_per_kwh: 0.15
+  # none = median + margin_kw; table = median (feedback-corrected) + margin of a file by slots ahead (planner.margin_table,
+  # needs margin_kw 0). The floor checks the caps on this bound; the storage LP prices energy on the median.
+  # log_coverage: true adds realised coverage by slots ahead to the day summary (logging only, any mode).
+  upper: none
+  # log_slot_errors: true keeps, per step, the committed slot's feedback-corrected median at the posted surcharge (the
+  # median the slot-0 bound adds its margin to), the uncorrected median and the realised load (logging only;
+  # scripts/closed_loop_batch.py writes them to <out stem>_slot_errors.npz).
+  log_slot_errors: false
+

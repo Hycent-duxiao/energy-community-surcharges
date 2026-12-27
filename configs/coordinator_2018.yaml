@@ -1,0 +1,834 @@
+# Complete settings of the closed loop of the evaluation year (2018), as run for the paper: every model, replication and scheme used this
+# file. The other margins of the paper change planner.margin_table only (configs/margins/m5.json, m15.json).
+paths:
+  member_assets: ../world/data
+  runs: ../runs
+community:
+  n_residential: 25
+  dt_hours: 0.25
+  feed_in_tariff: 0.08
+  surcharge_on: net
+  weather:
+    clock_shift_slots: 0
+    season_stretch: 1.0
+    outdoor_shift_c: 0.0
+  tou:
+    off_peak: 0.15
+    mid_peak: 0.3
+    peak: 0.5
+  import_cap_kw: 360.0
+  event:
+    depth_kw:
+    - 110.0
+    - 135.0
+    duration_hours:
+    - 4.0
+    - 8.0
+    start_hours:
+    - 12.0
+    - 22.0
+    notice_hours: 4.0
+    calendar_seed: 2018
+    cap_table: null
+    calendar: relative
+    days: season
+    within_day: true
+    season:
+    - 01-02
+    - 12-30
+    cap_rule: reference
+    p_ref_profile_kw:
+    - 167.042
+    - 147.74
+    - 137.969
+    - 131.583
+    - 126.461
+    - 122.344
+    - 117.752
+    - 115.251
+    - 112.22
+    - 108.818
+    - 107.147
+    - 105.608
+    - 104.406
+    - 103.415
+    - 103.29
+    - 102.793
+    - 102.991
+    - 102.492
+    - 102.582
+    - 102.83
+    - 104.041
+    - 104.143
+    - 104.726
+    - 105.65
+    - 123.966
+    - 124.797
+    - 125.779
+    - 127.757
+    - 147.421
+    - 162.375
+    - 181.404
+    - 217.143
+    - 199.37
+    - 206.087
+    - 214.779
+    - 223.012
+    - 227.248
+    - 231.893
+    - 237.447
+    - 242.19
+    - 251.007
+    - 256.225
+    - 258.548
+    - 260.09
+    - 260.43
+    - 256.036
+    - 256.823
+    - 253.282
+    - 247.489
+    - 243.897
+    - 241.723
+    - 241.559
+    - 236.47
+    - 236.811
+    - 237.246
+    - 236.193
+    - 239.97
+    - 243.605
+    - 247.416
+    - 251.769
+    - 259.205
+    - 272.355
+    - 299.373
+    - 343.775
+    - 221.179
+    - 251.215
+    - 261.551
+    - 268.428
+    - 265.774
+    - 256.927
+    - 259.81
+    - 260.853
+    - 260.033
+    - 260.448
+    - 259.958
+    - 258.195
+    - 254.838
+    - 248.725
+    - 241.494
+    - 236.495
+    - 230.008
+    - 220.169
+    - 212.674
+    - 199.483
+    - 268.658
+    - 243.702
+    - 230.676
+    - 226.556
+    - 199.681
+    - 189.026
+    - 181.32
+    - 173.887
+    - 166.357
+    - 159.168
+    - 153.751
+    - 175.023
+    p_ref_seasonal_kw:
+      winter:
+      - 177.663
+      - 172.815
+      - 154.605
+      - 154.917
+      - 154.599
+      - 144.715
+      - 146.903
+      - 137.556
+      - 133.787
+      - 130.052
+      - 130.992
+      - 129.952
+      - 131.691
+      - 127.224
+      - 128.386
+      - 127.136
+      - 126.998
+      - 128.471
+      - 130.395
+      - 127.665
+      - 137.855
+      - 132.468
+      - 134.025
+      - 142.917
+      - 149.785
+      - 148.094
+      - 157.741
+      - 155.156
+      - 189.868
+      - 212.743
+      - 230.028
+      - 240.168
+      - 204.22
+      - 208.322
+      - 212.794
+      - 214.228
+      - 217.291
+      - 219.586
+      - 220.491
+      - 223.102
+      - 224.352
+      - 224.934
+      - 224.96
+      - 222.987
+      - 220.147
+      - 217.163
+      - 213.232
+      - 208.358
+      - 199.155
+      - 192.988
+      - 185.933
+      - 183.62
+      - 178.851
+      - 174.452
+      - 171.58
+      - 172.709
+      - 172.034
+      - 174.323
+      - 178.288
+      - 184.793
+      - 188.509
+      - 192.998
+      - 200.507
+      - 213.703
+      - 196.905
+      - 206.657
+      - 212.894
+      - 215.4
+      - 216.246
+      - 217.948
+      - 219.951
+      - 223.261
+      - 223.172
+      - 222.143
+      - 222.538
+      - 221.443
+      - 218.132
+      - 215.327
+      - 211.512
+      - 208.181
+      - 205.623
+      - 200.078
+      - 195.377
+      - 191.23
+      - 203.671
+      - 194.61
+      - 192.561
+      - 189.923
+      - 170.148
+      - 166.409
+      - 161.962
+      - 157.511
+      - 155.727
+      - 151.322
+      - 148.787
+      - 167.337
+      spring:
+      - 144.746
+      - 132.025
+      - 127.98
+      - 126.323
+      - 123.969
+      - 119.297
+      - 117.709
+      - 114.537
+      - 114.047
+      - 109.992
+      - 108.71
+      - 108.287
+      - 109.261
+      - 109.951
+      - 109.358
+      - 109.108
+      - 112.802
+      - 110.84
+      - 110.435
+      - 110.375
+      - 113.489
+      - 113.919
+      - 114.776
+      - 115.634
+      - 134.51
+      - 133.998
+      - 134.415
+      - 134.422
+      - 153.002
+      - 184.267
+      - 208.331
+      - 222.696
+      - 191.176
+      - 195.65
+      - 202.094
+      - 206.821
+      - 213.797
+      - 217.487
+      - 223.044
+      - 225.877
+      - 227.76
+      - 232.034
+      - 232.342
+      - 231.381
+      - 230.754
+      - 228.174
+      - 224.211
+      - 218.967
+      - 213.916
+      - 209.113
+      - 205.304
+      - 201.357
+      - 194.907
+      - 193.733
+      - 193.712
+      - 192.778
+      - 195.367
+      - 196.398
+      - 201.317
+      - 205.055
+      - 211.946
+      - 218.481
+      - 223.888
+      - 245.594
+      - 219.153
+      - 233.303
+      - 239.828
+      - 242.658
+      - 244.333
+      - 239.014
+      - 241.968
+      - 241.082
+      - 239.346
+      - 238.426
+      - 238.621
+      - 235.59
+      - 229.367
+      - 225.564
+      - 220.319
+      - 213.655
+      - 209.044
+      - 203.377
+      - 195.88
+      - 188.054
+      - 200.03
+      - 193.454
+      - 190.16
+      - 187.041
+      - 166.307
+      - 158.209
+      - 152.414
+      - 148.274
+      - 143.077
+      - 136.55
+      - 133.566
+      - 163.023
+      autumn:
+      - 146.963
+      - 137.224
+      - 133.46
+      - 127.518
+      - 123.159
+      - 121.244
+      - 116.894
+      - 114.045
+      - 110.946
+      - 109.394
+      - 106.965
+      - 106.801
+      - 105.89
+      - 105.233
+      - 105.129
+      - 106.688
+      - 106.449
+      - 105.983
+      - 106.089
+      - 107.681
+      - 106.995
+      - 108.165
+      - 110.139
+      - 111.2
+      - 129.089
+      - 129.926
+      - 131.152
+      - 132.158
+      - 152.152
+      - 177.031
+      - 209.456
+      - 224.587
+      - 192.144
+      - 198.567
+      - 201.956
+      - 205.636
+      - 211.265
+      - 216.923
+      - 221.339
+      - 225.718
+      - 229.527
+      - 232.722
+      - 233.229
+      - 233.593
+      - 231.91
+      - 231.354
+      - 229.179
+      - 226.079
+      - 217.449
+      - 213.404
+      - 209.721
+      - 205.924
+      - 202.622
+      - 203.233
+      - 200.618
+      - 201.385
+      - 203.695
+      - 205.414
+      - 207.344
+      - 213.57
+      - 218.869
+      - 224.666
+      - 235.079
+      - 268.997
+      - 211.91
+      - 229.511
+      - 236.499
+      - 238.819
+      - 237.221
+      - 236.265
+      - 238.43
+      - 238.046
+      - 236.746
+      - 234.434
+      - 229.554
+      - 227.8
+      - 225.179
+      - 219.658
+      - 214.435
+      - 210.187
+      - 203.951
+      - 200.645
+      - 195.159
+      - 186.048
+      - 215.349
+      - 203.841
+      - 198.103
+      - 195.14
+      - 171.55
+      - 164.181
+      - 159.41
+      - 154.457
+      - 148.2
+      - 142.71
+      - 141.328
+      - 166.255
+    rho:
+      draw: uniform
+      range:
+      - 0.2
+      - 0.35
+  year: 2018
+  week: calendar
+  rng_year: 2018
+members:
+  horizon_slots: 32
+  residential:
+    terminal_value:
+      summer: 0.3
+      winter: 0.21
+    der_mix:
+      pv_battery: 6
+      pv_only: 7
+      battery_only: 2
+      none: 10
+    der_seed: 0
+    battery_loss: 0.03
+    disclosure:
+      enabled: true
+      sigma: 0.3
+      seed: 20261220
+    houses:
+      homes:
+      - public/data/households_1000/homes.csv
+      - 97f20853fa30d2775ba0361590cd1175e033ae01c9615f6623991fdc0415c591
+      dynamics:
+      - public/data/households_1000/dynamics.csv
+      - 05f06deb83bbae0b89553ded1f7b17ddf2cde639561725e8fb7fea4e4227cf79
+      household:
+        '0001': 824
+        '0002': 190
+        '0003': 160
+        '0004': 459
+        '0005': 649
+        '0006': 691
+        '0007': 637
+        0008: 555
+        0009: 161
+        '0010': 766
+        '0011': 658
+        '0012': 394
+        '0013': 322
+        '0014': 698
+        '0015': 741
+        '0016': 727
+        '0017': 530
+        0018: 473
+        0019: 464
+        '0020': 903
+        '0021': 222
+        '0022': 90
+        '0023': 145
+        '0024': 920
+        '0025': 936
+      heating_share:
+        824: 0.757
+        190: 1
+        160: 0.93
+        459: 0.611
+        649: 0.886
+        691: 0.445
+        637: 0.774
+        555: 0.865
+        161: 1
+        766: 0.628
+        658: 0.784
+        394: 1
+        322: 0.811
+        698: 0.709
+        741: 0.817
+        727: 0.645
+        530: 0.745
+        473: 1
+        464: 1
+        903: 0.628
+        222: 0.807
+        90: 0.882
+        145: 0.668
+        920: 0.704
+        936: 0.807
+    pv_performance_ratio: 0.735
+  ev_station:
+    ports: 8
+    p_max_kw: 11.5
+    preference_range_kw: 22.0
+    arrival_prob: 0.15
+    arrival_hours:
+    - 7.0
+    - 22.0
+    energy_kwh:
+    - 40.0
+    - 60.0
+    dwell_slots:
+    - 24
+    - 32
+    charger_loss: 0.05
+    publish_envelope: true
+    publish_plan: true
+  office:
+    capacity_kwh_per_k: 50.0
+    conductance_kw_per_k: 2.3
+    solar_aperture_m2: 36.0
+    hvac_kw: 45.0
+    efficiency: 0.1
+    max_cop: 3.5
+    people_gain_kw: 7.0
+    cooling_design:
+      rated_cop: 3.224
+      rated_indoor_c: 26.7
+      rated_outdoor_c: 35.0
+      indoor_c: 24.0
+      outdoor_c: 37.4
+      solar_w_m2: 958.0
+      margin: 1.15
+      approach_k: 10.0
+    heat_pump_design:
+      indoor_c: 24.0
+      outdoor_c: -0.2
+      margin: 1.2
+      rated:
+        rated_cop: 3.3
+        rated_indoor_c: 21.1
+        rated_outdoor_c: 8.33
+        approach_k: 22.0
+  industrial:
+    daily_kwh: 180.0
+    p_max_kw: 40.0
+    shift_hours:
+    - 6.0
+    - 22.0
+    aux_kw: 8.0
+    standby_kw: 4.0
+    workdays_only: true
+  data_center:
+    it_kw: 66.0
+    pue_base: 1.15
+    cooling_k: 0.02
+    t_ref: 10.0
+    pue_max: 1.6
+    workload_amp: 0.3
+    trough_h: 4.0
+preferences:
+  forward_share: 1.0
+  inconvenience:
+    median: 0.708
+    sigma: 0.5
+    low: 0.212
+    high: 2.124
+  residential_comfort:
+    median: 0.708
+    sigma: 0.8
+    low: 0.071
+    high: 2.124
+    idle_weight: 0.0354
+  office_comfort:
+    weight: 7.08
+    idle_weight: 0.0354
+policies:
+  seed: 0
+  residential: mpc
+  ev: mpc
+  commercial: mpc
+  industrial: mpc
+rules:
+  threshold:
+    median: 0.425
+    sigma: 0.3
+    low: 0.248
+    high: 0.85
+  tier_gap: 0.212
+  home_band_c: 0.5
+  home_idle_band_c: 3.0
+  home_precondition_hours: 1.0
+  home_setback_c: 1.0
+  battery_cheap_price:
+    summer: 0.3
+    winter: 0.21
+  battery_export_floor:
+    summer: 0.356
+    winter: 0.221
+  battery_export_reserve_soc: 0.2
+  pv_home_grid_soc: 0.5
+  office_band_c: 1.0
+  office_idle_band_c: 6.0
+  office_precondition_hours: 2.0
+  office_setback_c: 1.0
+storage:
+  capacity_kwh: 200.0
+  power_kw: 60.0
+  efficiency: 0.95
+  self_discharge_per_hour: 0.005
+  initial_soc: 0.2
+interface:
+  window_slots: 24
+  tail_slots: 8
+  surcharge_cap: 0.6
+  giveup_cliffs: 2
+  head: pools
+  pools: 4
+  ev_charger_loss: 0.05
+floor:
+  tol_kw: 0.05
+  bisection_iters: 30
+  max_sweeps: 200
+  algorithm: newton
+  target_fraction: 0.8
+  newton_margin: 0.2
+planner:
+  wear_cost_per_kwh: 0.01
+  violation_cost_per_kwh: 1.42
+  margin_kw: 0.0
+  charge_margin_kw: 15.0
+  violation_discount: 0.97
+  feedback:
+    gain: 1.0
+    decay: 0.5
+  refine_rounds: 1
+  terminal_value_per_kwh:
+    summer: 0.2533
+    winter: 0.2
+  upper: table
+  log_slot_errors: true
+  risk_split: true
+  risk_split_guard: all
+  log_coverage: true
+  log_plans: false
+  margin_table: configs/margins/m10.json
+  log_plans_nomargin: false
+data:
+  source: shared
+  library: ../world/data/library
+  library_extra:
+  - ../world/data/years
+  cache: ../world/data/shared_cache_2018.npz
+  weather:
+  - public/data/weather/weather_merced_2018_1min.csv
+  - 010cddc45732f2e88a16552f483d5204c0ebfb1fc151a331d17095c7d63a7e73
+  tariff:
+  - public/data/tariff/tariff_pge_etou_b_2018_1min.csv
+  - 972a73da39a40c3e06f1286f727d78a1c2b45e92c19e484b2e22046f7842f481
+  commercial:
+  - public/data/base_load/comstock_merced/base_load_comstock_39588_2018_1min.csv
+  - bfd8cf85309d3f808f800e7fe7992130f7122c6e4a625717acea57574ec4044d
+  commercial_column: Base Load Electric Power [kW]
+  behavior:
+    '0001':
+    - public/data/behavior/behavior_101_2018_1min.csv
+    - a18588d280866533460f0d5d0ac25acba3eeb6498856ec6201d49469d5c5e8ad
+    '0002':
+    - public/data/behavior/behavior_102_2018_1min.csv
+    - 0708d1183b25da780f450be987a673ad9270d27a32ae7cf67f0f6a844016608d
+    '0003':
+    - public/data/behavior/behavior_103_2018_1min.csv
+    - ea742d682794472d8dfdc0e12ac97c6c673037ce74c63a703d2e1439ab1f153a
+    '0004':
+    - public/data/behavior/behavior_104_2018_1min.csv
+    - 79f3ae158e38a32272411f4baa1b301eed0a5c1c639f0bb5367c97dcff64e350
+    '0005':
+    - public/data/behavior/behavior_105_2018_1min.csv
+    - 815851b6c7cf3783e0a770ea48f5da3c2bc0d1c27910b9050d302b5b67adaf17
+    '0006':
+    - public/data/behavior/behavior_106_2018_1min.csv
+    - 583ef3fe5ad07a25d3249c69e95f11f3220dfb47f16790f49e8e31129ed05a6a
+    '0007':
+    - public/data/behavior/behavior_107_2018_1min.csv
+    - 06dd577ef87d3a8b3f48625a2d827a8642cd986c0a659be0f26a3a9246bf8599
+    0008:
+    - public/data/behavior/behavior_108_2018_1min.csv
+    - 4e0c29d7b5b9fe2454b7cda5a05c578c2b8b11aec7c46bb31d9c24fc463853ac
+    0009:
+    - public/data/behavior/behavior_109_2018_1min.csv
+    - 4e7ea4201209530484ad0b24b20cb9a1a51ba47a2c79389833bccf2f221ba445
+    '0010':
+    - public/data/behavior/behavior_110_2018_1min.csv
+    - cfdc9075ca3344cecaa3524440314273cf8c1e77bf7832331767f74fced3d969
+    '0011':
+    - public/data/behavior/behavior_111_2018_1min.csv
+    - 90f2c3a581eb9df4043175ddfad9eaae220ab40b14b43cf221744742cb293b86
+    '0012':
+    - public/data/behavior/behavior_112_2018_1min.csv
+    - 51045bc0edf11df81fa5e3ea9fe4096f12f8df20d9d5aabceb6d787a52d2045c
+    '0013':
+    - public/data/behavior/behavior_113_2018_1min.csv
+    - 9b2a9e01a7c9c9a6e960d70c7bc2d05a815daf65be01650e15da26c5248493df
+    '0014':
+    - public/data/behavior/behavior_114_2018_1min.csv
+    - de05990654cb7c760e28e08a45fc8a4d6cdd647c97498217e66bd35335355fb6
+    '0015':
+    - public/data/behavior/behavior_115_2018_1min.csv
+    - 150e5ef708b78c13eb1ea34e0e8ce5014809df1c41422e49cca5b0efc560a44d
+    '0016':
+    - public/data/behavior/behavior_116_2018_1min.csv
+    - 507bb20ad2a596eac1ed227ab2db2abf6bbc7b57597e84a11a35ee6bdf51ff06
+    '0017':
+    - public/data/behavior/behavior_117_2018_1min.csv
+    - ec0e7e90bd0e1067f7b78a76fc02971cc23dcf15df20d16555d05bf08f77bfcd
+    0018:
+    - public/data/behavior/behavior_118_2018_1min.csv
+    - 313f945caaf1bfcd246b858a0a4b5c3834c83dfead82c3bc70ba4a989f902afd
+    0019:
+    - public/data/behavior/behavior_119_2018_1min.csv
+    - dcd8517d8eadadb3b5f8f46e6c4a91e8084c51f73beb21cb4030c8d178ed4e19
+    '0020':
+    - public/data/behavior/behavior_120_2018_1min.csv
+    - 38f9a0dc70b1127845a3c28fccf5ec0a99ec8cd03fc8bb80aa82d36c9609bdac
+    '0021':
+    - public/data/behavior/behavior_121_2018_1min.csv
+    - 1bdebae6bde51501d6fbf54d89e7f2bb79259aeef9c5e174e730ffb62cfd19a5
+    '0022':
+    - public/data/behavior/behavior_122_2018_1min.csv
+    - c20906afddba835ce348f7d544494c781f918c7afb4bdc6237e831f8286e9457
+    '0023':
+    - public/data/behavior/behavior_123_2018_1min.csv
+    - e40709eb9f3fb56305aaf7149f89890f0665f51b2e3215c2a045df7bd85a39af
+    '0024':
+    - public/data/behavior/behavior_124_2018_1min.csv
+    - 688163250f5d3c50c4c29fe0b7414747f1fb9ca50a7f25ce4d2a423d3cff54f3
+    '0025':
+    - public/data/behavior/behavior_125_2018_1min.csv
+    - da7f2e57b02dbdc0c92806cdabfd802d6df16588dc303187fa7e3e41ed86242b
+  base_load:
+    offset_days: 0
+    files:
+      '0001':
+      - public/data/base_load/resstock_merced/base_load_resstock_220757_2018_1min.csv
+      - e0c4b632de71e643e323d34b4eed89b1442bf28e22a6759f8dbeba2f4997f107
+      '0002':
+      - public/data/base_load/resstock_merced/base_load_resstock_135891_2018_1min.csv
+      - 9e259e39cc429cb69ded106b3b9e16c7c380bd8e8b4d8fd147195b2e4a660dd5
+      '0003':
+      - public/data/base_load/resstock_merced/base_load_resstock_549264_2018_1min.csv
+      - 269b5a8b4775c5a2d81789cb81fe37928f9a538e7b21052217d18bb0455119e8
+      '0004':
+      - public/data/base_load/resstock_merced/base_load_resstock_18201_2018_1min.csv
+      - bdceff52899e595bbcc9bbb891e6411b69297e60edaf0878c68400eefa7d7d47
+      '0005':
+      - public/data/base_load/resstock_merced/base_load_resstock_338643_2018_1min.csv
+      - 4798db7b0613e65f52b0f622fe4c9395ced1084a01922a0933d50f6c136c2ac0
+      '0006':
+      - public/data/base_load/resstock_merced/base_load_resstock_247360_2018_1min.csv
+      - 71b636c849efe3db0be5c1af0014ad82c62e5e3ccaa0f9d9d8e670e7ef149b3d
+      '0007':
+      - public/data/base_load/resstock_merced/base_load_resstock_161606_2018_1min.csv
+      - e7a0f13f769a3f61a2a6ffcf22c71c2602f6f2dbccbb3f8186b53ba98abd35e2
+      0008:
+      - public/data/base_load/resstock_merced/base_load_resstock_529472_2018_1min.csv
+      - f9b54a75fc50d590458a07b4ad59888539e392d45f1a1f2cab19a11a861792cc
+      0009:
+      - public/data/base_load/resstock_merced/base_load_resstock_321017_2018_1min.csv
+      - 434fd69c813ad52088403dd68c8928dfb942d4c0712152276692f0c144010cd0
+      '0010':
+      - public/data/base_load/resstock_merced/base_load_resstock_313332_2018_1min.csv
+      - 848ab0674e8c64e62f2c86aa4a0776cb26244ee939262fbd4a25715fda9f4471
+      '0011':
+      - public/data/base_load/resstock_merced/base_load_resstock_64228_2018_1min.csv
+      - 40b1d06ba2cb1f0507b4b11e6c1485a1669c46c80e18c4107cb4a8e98d9624f7
+      '0012':
+      - public/data/base_load/resstock_merced/base_load_resstock_313413_2018_1min.csv
+      - d001b829f15b39ef846c647773fa50ba6ee3afc2a8a5112f492c376701ae4ba3
+      '0013':
+      - public/data/base_load/resstock_merced/base_load_resstock_77825_2018_1min.csv
+      - 88ce282bf37d3c05fa9fdb26cb2f474330b497b36ac251d569e36b16c6097701
+      '0014':
+      - public/data/base_load/resstock_merced/base_load_resstock_50975_2018_1min.csv
+      - 674e471872e1bb96df9eec3ecc9dac1ae1d18b433b1fd40c779341369b1052ef
+      '0015':
+      - public/data/base_load/resstock_merced/base_load_resstock_160582_2018_1min.csv
+      - f5b976bcae03b6f75df81e54ecfb709b657fbeb1e50ea4d444ea5a10d4bed43f
+      '0016':
+      - public/data/base_load/resstock_merced/base_load_resstock_515700_2018_1min.csv
+      - c25f31cbc955c7bb6fee0a7cb4551c309ad6b9893c2afac452bf3ca26c886e2c
+      '0017':
+      - public/data/base_load/resstock_merced/base_load_resstock_49496_2018_1min.csv
+      - 55d97cc66c9c485f3fa30b2d90b0e761d1e7ac58cc5f08836193bfc13aa08a07
+      0018:
+      - public/data/base_load/resstock_merced/base_load_resstock_512111_2018_1min.csv
+      - 9af2cc47b1d0f0f823ae6b9779c04121b1c8eae215cd2220385428a1ae85e354
+      0019:
+      - public/data/base_load/resstock_merced/base_load_resstock_44355_2018_1min.csv
+      - 52964b87793004a98d41356b76df9c4919cbe6054efd8e7271319104d91eafb0
+      '0020':
+      - public/data/base_load/resstock_merced/base_load_resstock_276072_2018_1min.csv
+      - 3633b87d3ae4a1d21418d00c1f15110c3a349a954824cc727f2a76fbccdf8e80
+      '0021':
+      - public/data/base_load/resstock_merced/base_load_resstock_55887_2018_1min.csv
+      - 8234456584574d7f5cf35ee78661920037ee6f57fee0c0e0f3a9a42ed0f63daa
+      '0022':
+      - public/data/base_load/resstock_merced/base_load_resstock_205628_2018_1min.csv
+      - 7a3b03f4c000650d89c217ceb6a070ccda457ffe2792f6e199203687430351c5
+      '0023':
+      - public/data/base_load/resstock_merced/base_load_resstock_370678_2018_1min.csv
+      - 42f9cd4a27f06a77513ab3e7676e5e2610d1f5e48ae6a014918505d31a38df3a
+      '0024':
+      - public/data/base_load/resstock_merced/base_load_resstock_355176_2018_1min.csv
+      - e0de5b513824a974a6552135537469fbd84e0c23ea008e4b349f43cc76687d56
+      '0025':
+      - public/data/base_load/resstock_merced/base_load_resstock_23590_2018_1min.csv
+      - 482cd21323916e1b98e12f80c515a495fe5b4c74dcdd6dd5e47179b2e04f34c8
+world_freeze: configs/world_freeze.json
+evaluation:
+  end_of_day_settlement: true
+  response_audit: false

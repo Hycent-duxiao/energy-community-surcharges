@@ -1,0 +1,164 @@
+# The community of every year: network, members, private preferences, rule settings, shared storage. The year files
+# (world_<year>.yaml) extend this file with the year's data. Money in $, power in kW, temperature in degC.
+paths:
+  member_assets: ../data           # the 25 homes' parameters (data/home_configs)
+
+community:
+  n_residential: 25
+  dt_hours: 0.25
+  # $/kWh for a member's export: a setting, not a published price of 2016-2018. Below every tariff level (the members'
+  # problems need that); of the size of the CPUC Re-MAT starting price for small generators, 89.23 $/MWh.
+  feed_in_tariff: 0.08
+  # The surcharge applies to net consumption: a bought kWh costs tariff + surcharge, an exported one earns feed-in +
+  # surcharge, since both relieve the connection alike. ``import``: on purchases only.
+  surcharge_on: net
+  weather: {clock_shift_slots: 0, season_stretch: 1.0, outdoor_shift_c: 0.0}   # the recorded weather, unchanged
+  tou: {off_peak: 0.15, mid_peak: 0.30, peak: 0.50}   # only for data.source files; the year's tariff is a trace
+  # Normal import limit: the continuous rating of a 400 kVA distribution transformer (IEC 60076 preferred rating; not a
+  # common US size) at power factor 0.9.
+  import_cap_kw: 360.0
+  # Capacity events (grid.EventCalendar), with ``within_day: true`` (not the default: otherwise events may pass midnight): duration drawn first, then the start in [first, min(last, 24 - duration)];
+  # announced notice_hours ahead. The year files have none (calendar: none); a study sets the calendar and the cap rule.
+  event: {depth_kw: [110.0, 135.0], duration_hours: [4.0, 8.0], start_hours: [12.0, 22.0], notice_hours: 4.0, calendar_seed: 0, cap_table: null}
+
+members:
+  horizon_slots: 32                # planning horizon of the home and office MPCs
+  residential:
+    # $/kWh of energy left in the home battery: off-peak/efficiency <= value <= peak in summer (June-September: 0.267, 0.356).
+    # In the other months peak and off-peak (0.22, 0.20) are too close to pay for the round trip: their middle.
+    terminal_value: {summer: 0.30, winter: 0.21}
+    der_mix: {pv_battery: 6, pv_only: 7, battery_only: 2, none: 10}   # rooftop PV / home battery ownership
+    der_seed: 0
+    battery_loss: 0.03             # converter loss at full power (resistive, grows with power squared)
+    # each home publishes audit-grade estimates of its heat capacity and conductance (truth x lognormal(sigma), fixed
+    # per home) and its thermostat setpoint; without it the homes publish the true values
+    disclosure: {enabled: true, sigma: 0.3, seed: 20261220}
+    # Building, internal gains and air conditioner / heat pump: homes of the shared household model (the household model 1.0.0,
+    # fingerprint c1e8ea13915b882410ecc45db36e9822af3fc349e682cb7675d33598c69c240b), ResStock homes of California climate
+    # zone 12 with two thermal nodes, identified against and checked with each home's own EnergyPlus simulation (house2.py).
+    # Those checks cover summer; heating is checked and corrected below (heating_share). One home per member, matched on annual base load, floor
+    # area and occupants of the ResStock building whose base load the member has (scripts/match_homes.py; validation/
+    # home_matches.csv). Read from the data library, each table checked against its SHA-256.
+    houses:
+      homes: [public/data/households_1000/homes.csv, 97f20853fa30d2775ba0361590cd1175e033ae01c9615f6623991fdc0415c591]
+      dynamics: [public/data/households_1000/dynamics.csv, 05f06deb83bbae0b89553ded1f7b17ddf2cde639561725e8fb7fea4e4227cf79]
+      household: {"0001": 824, "0002": 190, "0003": 160, "0004": 459, "0005": 649, "0006": 691, "0007": 637,
+                  "0008": 555, "0009": 161, "0010": 766, "0011": 658, "0012": 394, "0013": 322, "0014": 698,
+                  "0015": 741, "0016": 727, "0017": 530, "0018": 473, "0019": 464, "0020": 903, "0021": 222,
+                  "0022": 90, "0023": 145, "0024": 920, "0025": 936}
+      # Share of the heat pump's heat that reaches the rooms, by home of the shared model: a winter correction identified on
+      # EnergyPlus runs of the same homes (scripts/fit_heating_share.py; validation/heating_share.csv). It replaces the
+      # heating column of ``dynamics``, derived from summer weeks, with which December-February needs 13 % too little heat
+      # (now 2 %); March and November get 12 % too much. Cooling is untouched.
+      heating_share: {824: 0.757, 190: 1, 160: 0.93, 459: 0.611, 649: 0.886, 691: 0.445, 637: 0.774, 555: 0.865,
+                      161: 1, 766: 0.628, 658: 0.784, 394: 1, 322: 0.811, 698: 0.709, 741: 0.817, 727: 0.645,
+                      530: 0.745, 473: 1, 464: 1, 903: 0.628, 222: 0.807, 90: 0.882, 145: 0.668, 920: 0.704,
+                      936: 0.807}
+    pv_performance_ratio: 0.735   # AC energy over rated power x irradiance: 14 % system losses, inverter 96 %, warm modules,
+                              # reflection (PVWatts for Merced, May-September: 0.72-0.74; the household model
+                              # the household model 1.0.0, resstock.py PV_PERFORMANCE_RATIO)
+  ev_station:
+    ports: 8
+    p_max_kw: 11.5                 # AC level-2 workplace / community charging: 48 A x 240 V, the largest common on-board charger
+    preference_range_kw: 22.0      # the drivers' inconvenience coefficient s is per this range (curvature s / 22 $/kWh per kW)
+    arrival_prob: 0.15             # per free port per slot, inside the arrival window
+    arrival_hours: [7.0, 22.0]     # workplace by day, residents in the evening
+    energy_kwh: [40.0, 60.0]
+    dwell_slots: [24, 32]
+    charger_loss: 0.05             # charger loss at full power (resistive, grows with power squared)
+    publish_envelope: true         # descriptor includes the earliest / latest cumulative charging curves of the plugged-in cars
+    publish_plan: true             # ... and their total cumulative charging plan with no surcharge
+  office:                          # one-node zone incl. building mass
+    capacity_kwh_per_k: 50.0
+    conductance_kw_per_k: 2.3
+    solar_aperture_m2: 36.0
+    hvac_kw: 45.0
+    efficiency: 0.10               # not used with the rated designs below
+    max_cop: 3.5
+    # Internal gains: lighting and equipment heat the zone with the power they draw (the office's base load, 21 kW on average
+    # when open, 22 kW at most), plus the people: 21,000 ft2 (ComStock building 39588) at 5 people per 1000 ft2 (ASHRAE
+    # 62.1 default for offices), nine in ten present, 75 W sensible each = 7.1 kW.
+    people_gain_kw: 7.0            # 08-18 on working days
+    cooling_design:                # packaged rooftop heat pumps
+      rated_cop: 3.224        # EER 11.0 / 3.412: federal minimum for air-cooled commercial heat pumps of 65-135 kBtu/h (19-40 kW
+                              # of cooling) in force 2010-2017, 10 CFR 431.97 (2016 ed.) Table 1; the design load is met by several
+      rated_indoor_c: 26.7
+      rated_outdoor_c: 35.0
+      indoor_c: 24.0
+      outdoor_c: 37.4
+      solar_w_m2: 958.0
+      margin: 1.15
+      approach_k: 10.0
+    heat_pump_design:
+      indoor_c: 24.0               # the office setpoint
+      outdoor_c: -0.2
+      margin: 1.2
+      rated: {rated_cop: 3.3, rated_indoor_c: 21.1, rated_outdoor_c: 8.33, approach_k: 22.0}
+  industrial:                      # two-shift plant, workdays only
+    daily_kwh: 180.0               # shiftable production energy per workday
+    p_max_kw: 40.0
+    shift_hours: [6.0, 22.0]       # production window; the quota is due when it closes
+    aux_kw: 8.0                    # shift auxiliaries (air, lighting, ventilation), not shiftable
+    standby_kw: 4.0                # nights and weekends
+    workdays_only: true
+  data_center:
+    it_kw: 66.0
+    pue_base: 1.15
+    cooling_k: 0.02
+    t_ref: 10.0
+    pue_max: 1.6
+    workload_amp: 0.30
+    trough_h: 4.0
+
+# Private member preferences (preferences.py), drawn per member, never visible to a coordinator. $-valued settings are
+# multiples of 0.354 $/kWh, about the PG&E E-TOU-B 2016 summer peak price (0.356).
+preferences:
+  forward_share: 1.0               # share of responsive members that see announced surcharges
+  # EV and industrial: $/kWh of price gap needed to move the device across its full range away from its preferred plan
+  inconvenience: {median: 0.708, sigma: 0.5, low: 0.212, high: 2.124}                           # 2 x peak (0.6-6 x peak)
+  residential_comfort: {median: 0.708, sigma: 0.8, low: 0.071, high: 2.124, idle_weight: 0.0354}  # $/(degC^2 h): 2 x peak (0.2-6 x), idle 0.1 x peak
+  office_comfort: {weight: 7.08, idle_weight: 0.0354}                                          # $/(degC^2 h) from 24 degC: 20 x peak, idle 0.1 x peak
+
+# Member controllers (private). Per class: a name, or shares {mpc: a, rule: b} assigned by a seeded shuffle.
+# mpc = forward-looking optimiser (controllers.py), rule = programmed settings reacting to the current price
+# (rules.py).
+policies:
+  seed: 0
+  residential: mpc
+  ev: mpc
+  commercial: mpc
+  industrial: mpc
+
+# Rule settings (rules.py), drawn per member like the preferences.
+rules:
+  threshold: {median: 0.425, sigma: 0.3, low: 0.248, high: 0.85}   # $/kWh posted price for tier 1: 1.2 x peak (0.7-2.4 x)
+  tier_gap: 0.212                  # tier 2 at threshold + tier_gap (0.6 x peak)
+  home_band_c: 0.5                 # thermostat deadband half-width, occupied or about to be
+  home_idle_band_c: 3.0            # ... nobody home
+  home_precondition_hours: 1.0
+  home_setback_c: 1.0              # per price tier
+  battery_cheap_price: {summer: 0.30, winter: 0.21}   # grid-charge below this posted price: between the season's off-peak and peak
+  battery_export_floor: {summer: 0.356, winter: 0.221}   # sell only if an exported kWh earns at least the season's peak price, which it would save at home
+  battery_export_reserve_soc: 0.2  # when exports earn at least the home's tier-1 price, sell what is above this charge (a setting)
+  pv_home_grid_soc: 0.5            # PV homes grid-charge only to half, leaving room for the sun
+  office_band_c: 1.0               # 23-25 degC while open
+  office_idle_band_c: 6.0
+  office_precondition_hours: 2.0
+  office_setback_c: 1.0
+
+# Community storage, owned and dispatched by the coordinator.
+storage:
+  capacity_kwh: 200.0
+  power_kw: 60.0
+  efficiency: 0.95
+  self_discharge_per_hour: 0.005
+  initial_soc: 0.20
+
+# Announcement of the coordinator: window slots that may carry a surcharge, then a zero tail that catches the rebound.
+interface:
+  window_slots: 24
+  tail_slots: 8
+  surcharge_cap: 0.71              # $/kWh: 2 x peak (PG&E 2016 SmartRate event adder: 0.60 $/kWh)
+
+evaluation:
+  storage_value_per_kwh: {summer: 0.2533, winter: 0.20}   # end-of-day settlement (settlement.py): $/kWh of stored energy = the season's off-peak price

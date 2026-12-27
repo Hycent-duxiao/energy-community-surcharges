@@ -1,0 +1,71 @@
+# The one source of the data split. Every step that trains, calibrates or evaluates
+# takes its days, years and replicates from here through src/ctraj/timeline.py, and writes a provenance
+# manifest (src/ctraj/provenance.py) that the evaluation checks before it runs.
+#
+# The rule: the data of a day may be used for training or calibration only after that day has ended, and a
+# model in force on day E contains no data of day E or later.
+#
+# Three consecutive years, one role each:
+#   history  whole year without coordinator; probes on it train the initial model (version 0)
+#   run      coordinated from 2 January to 31 December; each method runs on its own, asks its own members and is updated at
+#            every month end: versions @2017-01 (v1) .. @2017-12 (v12)
+#   eval     coordinated from 2 January to 30 December; the whole year is the main result, its four seasons are described; model and
+#            margin are fixed, nothing is learned in it
+years:
+  history: 2016
+  run: 2017
+  eval: 2018
+
+eval_open: true            # false: the program refuses to simulate the eval year (2018). It was false until the method was final
+episodes: {mode: segments, warmup_days: 1}   # segments: days run on, restarted only on days 1, 8, 15 and 22
+                           # of a month after one unscored warm-up day (src/ctraj/segments.py); daily: every day restarts at 00:00
+season: {start: "01-02", end: "12-30"}   # coordinated days of the eval year (inclusive): the whole year, 48 segments.
+                           # Not 31 December: its last 8 h of weather are filled from the day before (no 2019 file)
+run_season: {start: "01-02", end: "12-31"}   # the same for the history year and the run
+                           # year; 1 January has no day before it to warm up on. Without this key: ``season`` in every year
+
+collection: questions      # rules: no surcharge and no event in the history
+                           # year, no season or day pattern left out (the validation days: update.validation); replicate r = training seed r with its own version 0
+
+update:
+  period: month            # month | two_weeks (consecutive 14-day blocks from the season start)
+  mode: full               # full: a new model every period | none: version 0 throughout
+  retrain: warm            # scratch | warm (continue from the previous version)
+  validation: {month_days: [5, 15, 25], every: {scratch: 10, warm: 5}}   # these days run and are asked as the others, but their
+                           # questions only choose the epoch kept: lowest error of the community load, checked every so many epochs
+  eval: fixed              # fixed: no training and no probes in the eval year (refused by the code) | updates: they go on
+  eval_version: 12         # the version a fixed eval year runs with
+
+replicates:                # a replicate = one realisation of the EV arrivals (the only thing a world seed changes in a
+  seeds: [1, 2, 3]         # single-policy world); NOT a different community. Each is its own timeline.
+  training: independent    # independent: one model sequence per replicate | pooled: one sequence from all replicates
+
+probes:
+  history:                 # 2016 probes collected in the frozen world (package community_world 1.0.0; jobs: scripts/plan_plain_year.py)
+    root: runs/probes_2016          # all 29 members every 2 h on every day (scripts/plan_plain_year.py)
+    all_members: true
+    year: 2016
+  period:                  # probes added at a period end, on states recorded in that period (replaying the posted prices)
+    slots_every: 8         # one probe state every 8 slots
+    window: all_day        # all_day | event (2 h before the event start to its end) | notice (event notice to end; none on days
+                           # without an event) | active (notice + slots where the loop posted a surcharge)
+    trajectories: 8
+    # one random quarter in every 2 hours (method/schedule.py); 8 prices of probes.question_set (collection: questions)
+
+worlds:                    # coordinated worlds of the run and eval years (configs/years/traj_shared_<year>.yaml + this)
+  daily:                   # an event every season day
+    event: {calendar: relative, days: season, within_day: true}
+# cap = P_ref (1 - rho_e) on every event day of every world (world.relative_calendar, cap_rule reference): P_ref and the
+# rho range are constants chosen on the history year (scripts/event_baseline.py rule; world setting); the calendar
+# seed of the year config fixes the draws
+event_rule: configs/years/event_rule.yaml
+
+margin:
+  fixed_kw: 10             # constant safety margin on the slot being executed (15 min), under every cap, both methods, all of the
+                           # run year; the slots after it carry none. Nothing is learned. eval_kw: the same in the eval year (set by
+                           # evaluation.groups)
+
+evaluation:                # the eval year's comparisons (rules, section 5); every group for both methods and every replicate
+  groups:
+    - {versions: [12], margins_kw: [5, 10, 15]}          # the main result (@2017-12)
+    - {versions: [0], margins_kw: [10]}                  # @2016: what a year of updates brings

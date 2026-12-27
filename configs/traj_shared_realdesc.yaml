@@ -1,0 +1,6 @@
+# traj_shared.yaml with the realistic residential descriptor: each home publishes audit-grade
+# estimates of its zone heat capacity and conductance (truth x lognormal(0.3), fixed per home) and its thermostat setpoint.
+extends: traj_shared.yaml
+members:
+  residential:
+    disclosure: {enabled: true, sigma: 0.3, seed: 20261220}

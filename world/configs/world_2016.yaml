@@ -1,0 +1,70 @@
+# The community in 2016: Merced weather, PG&E E-TOU-B tariff, behaviour of 25 synthetic households, 25 ResStock base
+# loads and a ComStock office, each file with its SHA-256; the 15-minute cache holds what the world reads
+# (scripts/build_shared_cache.py). True-calendar working days. No capacity events: a study sets them.
+extends: base.yaml
+community:
+  year: 2016
+  week: calendar
+  event: {calendar: none, calendar_seed: 2016}
+data:
+  source: shared
+  library: ../data/library
+  cache: ../data/shared_cache_2016.npz
+  weather: [public/data/weather/weather_merced_2016_1min.csv, f901da40eda3dfddc1192b352d54f0cd6f71232e0d525762e12b8be7d3f79ae1]
+  tariff: [public/data/tariff/tariff_pge_etou_b_2016_1min.csv, 590f45b57126fe7ed883d8ce956f5db35b36e795f3e48c7cd006adca8baa1ae2]
+  commercial: [public/data/base_load/comstock_merced/base_load_comstock_39588_2018_1min.csv, bfd8cf85309d3f808f800e7fe7992130f7122c6e4a625717acea57574ec4044d]
+  commercial_column: "Base Load Electric Power [kW]"
+  behavior:
+    "0001": [public/data/behavior/behavior_101_2016_1min.csv, ef7b7ce1c53a840cd599b964321570b46b0f92440992069c2402ec5fada0b954]
+    "0002": [public/data/behavior/behavior_102_2016_1min.csv, f860b829bc2e462d23d723edfaae44cb04ed4c31efaa745d5605a6dee922a8b1]
+    "0003": [public/data/behavior/behavior_103_2016_1min.csv, c872ed7977eeed69de90b172ac31dd2a802b51c99452b5c294101074b242ba0c]
+    "0004": [public/data/behavior/behavior_104_2016_1min.csv, 68a2b915829c5a211993632ee73f05a7b5131c038b0e841be034ea7a133575d5]
+    "0005": [public/data/behavior/behavior_105_2016_1min.csv, f27f495362cce1cb9f0e46214265efb734a5df7d50421e41f1b66bac64cc76e1]
+    "0006": [public/data/behavior/behavior_106_2016_1min.csv, b7320e93d1555bbcdd895623f6c871c99a8e35de32856fc09c1cd10775a5f6b3]
+    "0007": [public/data/behavior/behavior_107_2016_1min.csv, 98eaa1b69a1c8a7a1aee33ca67821665886c0dcd10309f37af2f616dab1898da]
+    "0008": [public/data/behavior/behavior_108_2016_1min.csv, 203c56cb0e45d967e568dbed28313b921994a3bf229d0b7fe74e79bf0284e11a]
+    "0009": [public/data/behavior/behavior_109_2016_1min.csv, d9e69ce3a513852d1ea3d4346b92e2d5e4fbf928ac468bb23eb01bd0e4a325b7]
+    "0010": [public/data/behavior/behavior_110_2016_1min.csv, 3b46aae88dc76b2d40ce8148cf261e1879cc0df83dd2c27c7f840e1c8884e80d]
+    "0011": [public/data/behavior/behavior_111_2016_1min.csv, 14edaf1ce66cdc3ce268ed23bef44871a53f1e3cba5e64f515fe0be3ccb3efa7]
+    "0012": [public/data/behavior/behavior_112_2016_1min.csv, a5d4bcf94a9739b58f8e444b0f7fe66e45414a7ab63823a12574ff5e6cb6b933]
+    "0013": [public/data/behavior/behavior_113_2016_1min.csv, eefd98e01ae24d409b14fe8c96c612d5df95892e96dc1b6332f8b7386a2d6102]
+    "0014": [public/data/behavior/behavior_114_2016_1min.csv, ced1e0538b735d216cfe5ac78d0c9e5d2d2b96e738f98dc364b70370a6263bb2]
+    "0015": [public/data/behavior/behavior_115_2016_1min.csv, fd96d0c266552ce8085e35120bc86e3fa45a226e3eca9d24101170b391015582]
+    "0016": [public/data/behavior/behavior_116_2016_1min.csv, 150ed0dea7b1f67c309617ab50e1217618d6d13646847a3fa92190e476a04fc8]
+    "0017": [public/data/behavior/behavior_117_2016_1min.csv, 1f596392016562d678cc78668ed7aba4602ab3748dae5a6454c0d1b547d3b83d]
+    "0018": [public/data/behavior/behavior_118_2016_1min.csv, 5385483f7345f41f204fe3aba4298f9f7d6229ea5f277d9f5022e4eafbf736df]
+    "0019": [public/data/behavior/behavior_119_2016_1min.csv, e13b6cf8f0c3df734c1fc43250ba1a1fb90eec4ba0082e99b290030efa1b785f]
+    "0020": [public/data/behavior/behavior_120_2016_1min.csv, 1fb9f23f576a9050e0880b8ee2be7fe8112ff9f9c9975c74b97303f1a227c0de]
+    "0021": [public/data/behavior/behavior_121_2016_1min.csv, b28c0f9d6a53535e59b781b286bce1ac616e630e66a27e53e522257c58b32a62]
+    "0022": [public/data/behavior/behavior_122_2016_1min.csv, e48dddf9c432671e0a1a226dde8b85cb6f9af36e1b04db57cf6f181a63d8767c]
+    "0023": [public/data/behavior/behavior_123_2016_1min.csv, bfb3bdedb69ad9d5ac3c671f05c729f84b112d34954b74db6d3b15c63979b6be]
+    "0024": [public/data/behavior/behavior_124_2016_1min.csv, 48a5d272cd1162722af73e879cd61120fc4e52c3fde6b64899b32dfc91d23d56]
+    "0025": [public/data/behavior/behavior_125_2016_1min.csv, 1551d02cc99067040455ffb78f3e9e0198febedb7c3ebd2bb54a239754f655ec]
+  base_load:
+    offset_days: 4
+    files:
+      "0001": [public/data/base_load/resstock_merced/base_load_resstock_23770_2018_1min.csv, 9d408e6f9de27d778fc890f3b12408282e8c0c71cff7f3eeb8950f9d309f063b]
+      "0002": [public/data/base_load/resstock_merced/base_load_resstock_39514_2018_1min.csv, 29141b5fc44f7284119fc339ceee645c70ce97ce519861ed3525b551925dce2f]
+      "0003": [public/data/base_load/resstock_merced/base_load_resstock_50657_2018_1min.csv, e3045a5de5cadeba998b151371d98298968d9018b94dca0524e790530a103c2c]
+      "0004": [public/data/base_load/resstock_merced/base_load_resstock_91611_2018_1min.csv, 2d530a6c1d71154c4f3ab972fc34ead37ab6abafee901897a3a101d8e0888184]
+      "0005": [public/data/base_load/resstock_merced/base_load_resstock_92656_2018_1min.csv, b6cc5732c97d2c6bf0101a8d1d45f1e0e1347f0ba15f8a32f28cf867c6b2190d]
+      "0006": [public/data/base_load/resstock_merced/base_load_resstock_134744_2018_1min.csv, 358d3480b1da8c56cec6b9c7b35432c177328c0aa693b9faa7fbc2ab0d06e2b0]
+      "0007": [public/data/base_load/resstock_merced/base_load_resstock_139123_2018_1min.csv, ef181754ef0c5a1a98a75277cc21e5f55497a6823c57481d18fb1cf3ec89837e]
+      "0008": [public/data/base_load/resstock_merced/base_load_resstock_143317_2018_1min.csv, e5df8555edf16529b49730795f8451020af5ff684d40bd345824bce8e107780a]
+      "0009": [public/data/base_load/resstock_merced/base_load_resstock_155030_2018_1min.csv, f4b4124b88038a2a83965f0e7ae811058c1794bbb3e44135345f23924c27643e]
+      "0010": [public/data/base_load/resstock_merced/base_load_resstock_214977_2018_1min.csv, ec6e881518199461b100c852dac5b968ca079e215af00e56cf0d3bfcc14f05fa]
+      "0011": [public/data/base_load/resstock_merced/base_load_resstock_280010_2018_1min.csv, 9909b3bfbe63f1c8c5345b8e2862a8582a2d09c621adc6018dddf5d5a6ca8163]
+      "0012": [public/data/base_load/resstock_merced/base_load_resstock_281237_2018_1min.csv, 83a19852459788fb80e1e7f1d1c609f9bdb29c8b34627c1a2d54711aa3c32839]
+      "0013": [public/data/base_load/resstock_merced/base_load_resstock_297476_2018_1min.csv, d8630e7de1670f9f169f93304f5df259907693432b5498caef84fff7de221703]
+      "0014": [public/data/base_load/resstock_merced/base_load_resstock_306518_2018_1min.csv, c29649301ce8a3df6caaa66625b1c2174cc3a0d59b4b2f160f972694a62b92e8]
+      "0015": [public/data/base_load/resstock_merced/base_load_resstock_321137_2018_1min.csv, da689a566ac04da2ce20752b15b2612b6cc6b62557d83c422ec7ba289692e15e]
+      "0016": [public/data/base_load/resstock_merced/base_load_resstock_344852_2018_1min.csv, c7a009d9d3d90aa3db60d21c5efc60e844aa6701f85c64d6832f700decae583b]
+      "0017": [public/data/base_load/resstock_merced/base_load_resstock_364827_2018_1min.csv, 62fc08fae636a9dec88bef6286829e7e85966d93eee482fbb9c805ad49955769]
+      "0018": [public/data/base_load/resstock_merced/base_load_resstock_381419_2018_1min.csv, b6f0f9e12bb4a11d15fbda86c181f6037cbe837b24e8e8d0a017ef68e87e23d8]
+      "0019": [public/data/base_load/resstock_merced/base_load_resstock_400023_2018_1min.csv, 2d9c5d093ce410dc054da21af409616d2b23ce72ac1678d16460a3567e5741e1]
+      "0020": [public/data/base_load/resstock_merced/base_load_resstock_401023_2018_1min.csv, b8f2918aed7fa29b1c7fda3aaac1f884dd9fdcf8674a68c808eb30600f8e0592]
+      "0021": [public/data/base_load/resstock_merced/base_load_resstock_429684_2018_1min.csv, 3217fffec75368ddf5060b84d6597f7d86cd6f139d2b8d388d477f2e822b2aa9]
+      "0022": [public/data/base_load/resstock_merced/base_load_resstock_435223_2018_1min.csv, 53b771f3810e69ac40e40b3e785db2db244f78c85c754a61348b261736dc4609]
+      "0023": [public/data/base_load/resstock_merced/base_load_resstock_458385_2018_1min.csv, 9d62142051d6ae91f1f31e323e0009995291c58e307a0e6cde2ab3d1335b773d]
+      "0024": [public/data/base_load/resstock_merced/base_load_resstock_507235_2018_1min.csv, 870bc04b5dd98b02fa1b655e02098d95e3e5693e4f02a0c264630cc7c6a071f5]
+      "0025": [public/data/base_load/resstock_merced/base_load_resstock_535116_2018_1min.csv, 9961900bee890d96fa118e379e2a54115370137715fd4580aecc39e73d62666b]

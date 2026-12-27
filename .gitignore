@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+experiments/pools.so*
+runs/
+venv/
+.DS_Store

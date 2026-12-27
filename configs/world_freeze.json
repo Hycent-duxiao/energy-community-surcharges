@@ -1,0 +1,15 @@
+{
+ "files": {
+  "configs/years/event_rule.yaml": "5eeeb5da45e347ec628a291b155373989859954a7db67a5a1c15798648dffaa3"
+ },
+ "version": "1.0.0",
+ "world_model": {
+  "fingerprint": "fa144aa1f1fed3c62b10638e3b1abe67cae8ccae9d04e50d4d28e81d0f24e240",
+  "version": "1.0.0"
+ },
+ "worlds": {
+  "2016": "21560f42cf97338ae5f4228208f11f733e7f98dfa38fb499e810fbb6a45bc662",
+  "2017": "4b069e0c70969fb080fe95b8bf298f6e4992cc30c3096213a8cd1d7b72edc88e",
+  "2018": "a05bb5eb3155df815151c4b1f8ef4fa6d49f3e6675692e8ef0ebe34e3227911b"
+ }
+}

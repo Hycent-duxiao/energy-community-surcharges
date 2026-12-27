@@ -1,0 +1,20 @@
+# Methods of the timeline experiments (src/ctraj/pipeline/period.py). Every method follows the same timeline
+# (configs/timeline.yaml): same probes, same update schedule, same margin, same evaluation days; only the
+# model head and the training penalty differ.
+common:
+  train: [--plan-baseline, --seed, "0", --train-fraction, "1.0", --subset-seed, "0", --encoder, seq, --clip, "1",
+          --quantile, "0.9", --quantile-modes, offset]
+  epochs: {scratch: 200, warm: 50}
+  overlay:                       # method side of every composed closed-loop config
+    evaluation: {end_of_day_settlement: true,    # extra settled-cost fields (ctraj.eval.settlement); social_cost unchanged
+                 response_audit: true}           # true u = 0 counterfactual per committed slot (logging only, +~10 s/day)
+    floor: {algorithm: newton}
+    planner: {margin_kw: 0.0, risk_split: true, risk_split_guard: all, log_slot_errors: true,
+              log_coverage: true, log_plans: true}
+methods:
+  # structured interface (GS/LAD by construction); form chosen on held-out 2016 days
+  main:        {head: pools_ev_hybrid, train_extra: [--forms, tilt, out, --pools, "12", --cliff-starts, spread]}
+  free:        {head: free}                                  # unstructured; every training setting as main
+  free_own:    {head: free, train_extra: [--forms, own]}     # unstructured, but a slot's change sees only that slot's surcharge
+  linear:      {head: free, train_extra: [--forms, linear]}  # baseline: the change is a constant matrix per class times the surcharge
+  softgs_w1:   {head: free, train_extra: [--gs-penalty, "1", --gs-step, "0.02"]}

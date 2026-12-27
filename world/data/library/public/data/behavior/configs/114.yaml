@@ -1,0 +1,51 @@
+# Behaviour parameters of household 114: member 14 of a simulated energy community (hours in local time, temperatures in degC, probabilities per day of week 1 = Monday).
+# Synthetic household; generated with seed 114.
+OCCUPANCY:
+  work_days:
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  work_leave_time:
+    mean: 11.0
+    std: 1.7
+  work_back_time:
+    mean: 17.0
+    std: 0.9
+  rest_leave_time:
+    mean: 10.0
+    std: 3.5
+  rest_back_time:
+    mean: 18.0
+    std: 0.8
+  work_prob: 0.95
+TARGET_TEMPERATURE:
+  summer:
+    mean: 25.0
+    std: 0.8
+  winter:
+    mean: 19.0
+    std: 1.8
+  spring:
+    mean: 24.0
+    std: 0.9
+  autumn:
+    mean: 21.0
+    std: 1.8
+LAUNDRY:
+  dow_prob:
+    1: 0.32
+    2: 0.36
+    3: 0.16
+    4: 0.21
+    5: 0.27
+    6: 0.72
+    7: 0.53
+  valid_hour:
+    start: 9
+    end: 23
+  allowed_waiting_time:
+    mean: 38
+    std: 18
